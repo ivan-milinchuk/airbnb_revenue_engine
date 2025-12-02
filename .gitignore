@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual envs
+.venv/
+venv/
+
+# Local data files (not tracked)
+data/**/*.csv
+data/**/*.csv.gz

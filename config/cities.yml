@@ -1,0 +1,18 @@
+cities:
+  - code: toronto
+    name: Toronto
+    country: CA
+    dataset_date: "2025-10-07"
+    enabled: true
+
+  - code: vancouver
+    name: Vancouver
+    country: CA
+    dataset_date: "2025-10-07"
+    enabled: true
+
+  - code: montreal
+    name: Montreal
+    country: CA
+    dataset_date: "2025-10-07"
+    enabled: true

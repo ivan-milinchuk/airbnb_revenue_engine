@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS raw.listings (
+    city_code                    TEXT NOT NULL,
+    listing_id                   BIGINT,
+    host_id                      BIGINT,
+    neighbourhood                TEXT,
+    room_type                    TEXT,
+    accommodates                 INT,
+    bedrooms                     NUMERIC,
+    price_raw                    TEXT,
+    minimum_nights               INT,
+    number_of_reviews            INT,
+    review_scores_rating         NUMERIC,
+    review_scores_accuracy       NUMERIC,
+    review_scores_cleanliness    NUMERIC,
+    review_scores_checkin        NUMERIC,
+    review_scores_communication  NUMERIC,
+    review_scores_location       NUMERIC,
+    review_scores_value          NUMERIC,
+    load_ts                      TIMESTAMP DEFAULT NOW()
+);

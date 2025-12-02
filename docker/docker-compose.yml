@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:14
+    container_name: str_postgres
+    environment:
+      POSTGRES_USER: str_user
+      POSTGRES_PASSWORD: str_password
+      POSTGRES_DB: str_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - str_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U str_user -d str_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  airflow:
+    image: apache/airflow:2.10.2
+    container_name: str_airflow
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__WEBSERVER__RBAC: "True"
+      AIRFLOW__CORE__FERNET_KEY: "_16m4tWIG6JHSgFhq9oun___y4xvwjnPE6RZ8Kkm0jg="
+      PYTHONPATH: /opt/airflow:/opt/airflow/scripts
+    volumes:
+      - ../dags:/opt/airflow/dags
+      - ../scripts:/opt/airflow/scripts
+      - ../sql:/opt/airflow/sql
+      - ../config:/opt/airflow/config
+      - ../data:/opt/airflow/data
+      - airflow_logs:/opt/airflow/logs
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "airflow db migrate &&
+               airflow users create \
+                 --username admin \
+                 --firstname Admin \
+                 --lastname User \
+                 --role Admin \
+                 --email admin@example.com \
+                 --password admin || true &&
+               airflow scheduler & airflow webserver"
+
+
+volumes:
+  str_pg_data:
+  airflow_logs:
